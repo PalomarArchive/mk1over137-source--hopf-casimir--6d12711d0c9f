@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HopfCasimir.separation_of_reflected_sums",
+    "HopfCasimir.exists_separation_above",
+    "HopfCasimir.separation_small_rank",
+    "HopfCasimir.le_of_powerSum_eq",
+    "HopfCasimir.separation_nine_entries",
+    "HopfCasimir.no_formula_through_degree"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

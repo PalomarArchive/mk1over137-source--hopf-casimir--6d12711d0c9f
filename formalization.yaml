@@ -1,0 +1,304 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Equal quantum dimensions and different Hopf link invariants beyond any fixed Casimir degree"
+  description: >-
+    Colour both components of the zero-framed Hopf link by the same irreducible
+    representation of sl_N. H. Reddmann asked in 2016 whether the invariant of a
+    link with n crossings can be recovered from the Casimirs of order at most 2n
+    and the quantum dimension. For ordinary Casimirs this fails for the Hopf
+    link, which has two crossings, and no other single cutoff works for all N at
+    once. For every d >= 1 there are two colours of sl_N, for some N at most
+    4(ceil(d/2)^2 + 1)^2, that have the same power sums of the shifted highest
+    weight through degree d and the same quantum dimension as a function of q,
+    but different equal-colour invariants of the Hopf link. By the
+    Harish-Chandra isomorphism, which is cited and not formalized, equal power
+    sums through degree d mean equal central characters through filtered degree
+    d. The pairs come from reflected sums A + bA and A - bA of a set A of
+    integers whose odd power sums vanish below an odd degree k. Their invariants
+    first differ in the coefficient of t^k, where q = exp t. For d = 2, 4, 6, 8
+    one can take N = (d+1)^2, and for d = 4 there is a smaller explicit pair, in
+    sl_9 instead of sl_25. Because of these pairs, for every d there is an N
+    for which no function of the power sums through degree d and the quantum
+    dimension gives the invariant of every colour. Conversely, two different
+    colours that agree through degree d need N at least d + 1. The quantum dimension is defined by Weyl's
+    formula and the invariant of the Hopf link by its standard closed formula,
+    as functions of a complex variable.
+  authors:
+    - "Mohan Kolli"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Mohan Kolli"
+
+classification:
+  arxiv: ["math.QA", "math.RT"]
+  msc2020: ["57K16", "17B37", "17B10", "05E05"]
+
+sources:
+  - title: "Equal quantum dimensions and different Hopf link invariants beyond any fixed Casimir degree"
+    authors:
+      - "Mohan Kolli"
+    id: "https://hexagonmath.org/2612.05988v1"
+    type: "paper"
+    location: "Theorems 1 and 2, Lemma 3 and Section 5"
+    relationship: "formalizes"
+    note: >-
+      A preprint of 22 December 2026, published on Hexagon without peer review.
+      The theorems compared here are its Theorems 1 and 2, the lower bound on N,
+      the pair in sl_9 and the conclusion that no single cutoff works for all N
+      at once. Its closed form of the constant in Lemma 3 is not formalized.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Expressing knot polynomials as casimirs"
+    contributors:
+      - name: "Hauke Reddmann"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/240231/expressing-knot-polynomials-as-casimirs"
+    type: "web discussion"
+    relationship: "background"
+    note: >-
+      The question answered by the paper, with the proposed bound 2n for n
+      crossings and the Hopf link as first linked example. It leaves open whether
+      ordinary or quantum Casimirs are meant. The theorems here concern ordinary
+      Casimirs.
+    author_endorsement: "not-contacted"
+  - title: "Quantum invariants of 3-manifolds: integrality, splitting, and perturbative expansion"
+    authors:
+      - "Thang T. Q. Lê"
+    id: "arXiv:math/0004099"
+    type: "paper"
+    location: "Equations (1.1), (1.3) and (1.5)"
+    relationship: "background"
+    note: "Source of the formulas used to define the quantum dimension and the invariant of the Hopf link."
+  - title: "Representations of Semisimple Lie Algebras in the BGG Category O"
+    authors:
+      - "James E. Humphreys"
+    id: "Graduate Studies in Mathematics 94, American Mathematical Society, 2008"
+    type: "book"
+    location: "Sections 1.7 to 1.10"
+    relationship: "background"
+    note: >-
+      The Harish-Chandra isomorphism, used to read power sums of the shifted
+      highest weight as central characters. Not formalized.
+  - title: "Harish-Chandra isomorphism, maximal quotients (MIT 18.757, Lecture 14)"
+    authors:
+      - "Pavel Etingof"
+    id: "https://ocw.mit.edu/courses/18-757-representations-of-lie-groups-fall-2023/mit18_757_f23_lec14.pdf"
+    type: "other"
+    location: "Theorem 14.1"
+    relationship: "background"
+    note: >-
+      Compatibility of the isomorphism with the filtration, which matches central
+      elements of filtered degree at most d with symmetric polynomials of degree
+      at most d. Not formalized.
+  - title: "Implications for colored HOMFLY polynomials from explicit formulas for group-theoretical structure"
+    authors:
+      - "E. Lanina"
+      - "A. Sleptsov"
+      - "N. Tselousov"
+    id: "arXiv:2111.11751"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Context for the question: the group factors in the perturbative expansion
+      of coloured knot polynomials as polynomials in Casimir eigenvalues.
+  - title: "Plethysms of symmetric functions and representations of SL_2(C)"
+    authors:
+      - "Rowena Paget"
+      - "Mark Wildon"
+    id: "arXiv:1907.07616"
+    type: "paper"
+    location: "Theorem 3.4 and Example 2.16"
+    relationship: "background"
+    note: >-
+      Characterizes equal principal specializations by difference multisets.
+      Example 2.16 gives two colours of sl_6 with the same quantum dimension.
+  - title: "BPS states, conserved charges and centres of symmetric group algebras"
+    authors:
+      - "Garreth Kemp"
+      - "Sanjaye Ramgoolam"
+    id: "arXiv:1911.11649"
+    type: "paper"
+    location: "Sections 5.2 to 5.4"
+    relationship: "background"
+    note: >-
+      Studies how many Casimirs of U(N) are needed to distinguish Young diagrams
+      with n boxes, with explicit pairs that the first ones do not separate.
+  - title: "The quantum detection of projectors in finite-dimensional algebras and holography"
+    authors:
+      - "Joseph Ben Geloun"
+      - "Sanjaye Ramgoolam"
+    id: "arXiv:2303.12154"
+    type: "paper"
+    location: "Section 2.1.1"
+    relationship: "background"
+    note: "Heuristic count of the number of Casimirs needed as the number of boxes grows."
+  - title: "Differential operators on a semisimple Lie algebra"
+    authors:
+      - "Harish-Chandra"
+    id: "doi:10.2307/2372387"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      The integral over the unitary group that equals the normalized determinant
+      of exponentials. Lean proves the expansion of the determinant directly.
+  - title: "The planar approximation. II"
+    authors:
+      - "Claude Itzykson"
+      - "Jean-Bernard Zuber"
+    id: "doi:10.1063/1.524438"
+    type: "paper"
+    relationship: "background"
+    note: "The same integral and its expansion in Schur polynomials."
+  - title: "Homometry and direct-sum decompositions of lattice-convex sets"
+    authors:
+      - "Gennadiy Averkov"
+      - "Barbara Langfeld"
+    id: "arXiv:1412.7676"
+    type: "paper"
+    location: "Proposition 1.1"
+    relationship: "background"
+    note: "Reflecting one summand of a direct sum preserves the multiset of differences."
+  - title: "A survey of the Prouhet-Tarry-Escott problem and its generalizations"
+    authors:
+      - "Chen Shuwen"
+    id: "arXiv:2506.11429"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Lists the solutions of Escott and Letac whose centred forms give the sets
+      for d = 6 and d = 8. The bound on N uses the usual pigeonhole argument for
+      this problem, which is proved in HopfCasimir/Rank.lean and not taken from
+      the survey.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25527130"
+    relationship: "supersedes"
+    note: >-
+      Version 1.0.0 of this development, for Lean 4.33.1, by the same author. It
+      proves the theorems for integral tuples and a formal power series over the
+      rationals in place of the Hopf value. The present version 2.0.0 uses the
+      functions themselves and all colours, proves the expansion of the
+      determinant of exponentials, and adds no_formula_through_degree. Version
+      1.0.0 also contains an explicit Prouhet-Thue-Morse family that is not
+      repeated here.
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/327414"
+    relationship: "independent"
+    note: >-
+      An earlier Lean proof by the same author. It shows that two increasing
+      ten-entry integer tuples with equal power sums in degrees one to four and
+      equal gaps have different determinants det(q^(x_i x_j)) at q = 12. For
+      sl_2 and real v >= 2 it shows that no polynomial in m, v^m and v^(-m) gives
+      the quantum integer [m^2] for all m >= 1, while a suitable function of the
+      quantum Casimir eigenvalue does. No code is shared.
+
+status:
+  scope: >-
+    Formalized: Theorems 1 and 2 of the paper, the bound N >= k for two
+    colours with equal power sums below degree k, the pair in sl_9 and the
+    statement that for every d there is an N for which no function of the power
+    sums through degree d and the quantum dimension gives the invariant. Colours are
+    tuples of shifted highest weights, and the quantum dimension and the
+    invariant of the Hopf link are defined by standard closed formulas. Not
+    formalized: the Harish-Chandra isomorphism, which relates the power sums to
+    central characters; the derivation of the two formulas from the quantum
+    group or from a link diagram; the closed form of the leading constant, of
+    which only existence and positivity are proved; the explicit
+    Prouhet-Thue-Morse family, the ten-entry example, the computer search and
+    the section on quantum Casimirs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex"
+      tool_setup: >-
+        Developed the extension to every degree and wrote the first version of the
+        paper. Wrote the first version of the modules Newton, Alternant,
+        Coefficient and Separation, and of the lemmas on differences and power
+        sums in Sets (then for one explicit family of sets), for Lean 4.33.1.
+      prompting_notes: "Directed by Mohan Kolli. No prompt log is published."
+    - method: "agent"
+      models: ["Anthropic Claude"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Wrote the modules Powers, Rank, Small, Nine, Exponential, Defs,
+        Consistency and Solution, generalized the lemmas in Sets to an arbitrary
+        set A, revised Separation, ported the development to Lean 4.37.1,
+        wrote the statements in Challenge.lean, the README and this file, and
+        contributed the general form of Theorem 1, Theorem 2 and the pair in sl_9
+        to the paper.
+      prompting_notes: "Directed by Mohan Kolli. No prompt log is published."
+  spend_usd: "not tracked"
+  notes: >-
+    Mohan Kolli took up the question, directed the work and is responsible for
+    the submission. AI systems wrote all proofs and the text. The paper names
+    the version of Claude. The version of the model behind Codex was not
+    recorded.
+
+fidelity:
+  divergences: >-
+    The paper speaks of central characters through filtered degree d and Lean of
+    power sums of the shifted highest weight through degree d. The two are
+    equivalent by the Harish-Chandra isomorphism and Newton's identities, which
+    are cited and not formalized. The paper says that the invariants first differ
+    in the coefficient of t^k. Lean says that their difference divided by t^k
+    tends to a positive real number as t tends to 0 through nonzero complex
+    numbers, which is the same for functions analytic at 0. The paper gives this
+    number in closed form and Lean does not. no_formula_through_degree states a
+    conclusion that the paper draws in words.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Anthropic Claude (separate agents)"
+  notes: >-
+    Agents that had not written the proofs compared the statements and
+    definitions in Challenge.lean, the README and this file with the paper, the
+    cited formulas and the Lean source. They are Claude models, as is the system
+    that wrote these texts. This is not a review by a person. No human specialist
+    has reviewed the proofs, the statements or the paper. The Hexagon record of
+    the paper states that its author had personally checked no part of it when it
+    was filed on 22 December 2026.
+
+alignment:
+  namespace: "HopfCasimir"
+  statements:
+    - source: "Theorem 1"
+      lean: "HopfCasimir.separation_of_reflected_sums"
+      module: "Solution"
+      status: "proved"
+      note: "Same hypotheses. The central characters are replaced by the power sums."
+    - source: "Theorem 2, every d >= 1"
+      lean: "HopfCasimir.exists_separation_above"
+      module: "Solution"
+      status: "proved"
+      note: "Same bound on N. Also says that the invariants first differ in some degree k > d."
+    - source: "Theorem 2, d = 2, 4, 6, 8"
+      lean: "HopfCasimir.separation_small_rank"
+      module: "Solution"
+      status: "proved"
+      note: "N = (d + 1)^2 and k = d + 1."
+    - source: "Remark after Theorem 2, N >= d + 1"
+      lean: "HopfCasimir.le_of_powerSum_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Stated for any two different colours with equal power sums below degree k, whatever their quantum dimensions."
+    - source: "Section 5, the nine-entry pair"
+      lean: "HopfCasimir.separation_nine_entries"
+      module: "Solution"
+      status: "proved"
+      note: "The value 233280 of the paper is HopfNine.gap, for the normalized determinants."
+    - source: "Conclusion after Theorem 2"
+      lean: "HopfCasimir.no_formula_through_degree"
+      module: "Solution"
+      status: "proved"
+      note: "For every d there is an N for which the data through degree d do not suffice, even for arbitrary functions of them."
+
+acknowledgements: >-
+  Hauke Reddmann posed the question. The proofs use Lean 4 and Mathlib. The
+  question was found through Left to Solve.
