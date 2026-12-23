@@ -19,12 +19,13 @@ project:
     integers whose odd power sums vanish below an odd degree k. Their invariants
     first differ in the coefficient of t^k, where q = exp t. For d = 2, 4, 6, 8
     one can take N = (d+1)^2, and for d = 4 there is a smaller explicit pair, in
-    sl_9 instead of sl_25. Because of these pairs, for every d there is an N
-    for which no function of the power sums through degree d and the quantum
+    sl_9 instead of sl_25. Because of these pairs, for every d there is an N for
+    which no function of the power sums through degree d and the quantum
     dimension gives the invariant of every colour. Conversely, two different
-    colours that agree through degree d need N at least d + 1. The quantum dimension is defined by Weyl's
-    formula and the invariant of the Hopf link by its standard closed formula,
-    as functions of a complex variable.
+    colours that agree through degree d need N at least d + 1. For d <= 2 such
+    pairs already follow from work of Paget and Wildon. The quantum dimension is
+    defined by Weyl's formula and the invariant of the Hopf link by its standard
+    closed formula, as functions of a complex variable.
   authors:
     - "Mohan Kolli"
   license: "Apache-2.0"
@@ -32,7 +33,7 @@ project:
     - "Mohan Kolli"
 
 classification:
-  arxiv: ["math.QA", "math.RT"]
+  arxiv: ["math.QA", "math.RT", "math.GT", "math.CO"]
   msc2020: ["57K16", "17B37", "17B10", "05E05"]
 
 sources:
@@ -109,11 +110,15 @@ sources:
       - "Mark Wildon"
     id: "arXiv:1907.07616"
     type: "paper"
-    location: "Theorem 3.4 and Example 2.16"
+    location: "Theorems 1.10 and 3.4, Example 2.16 and Proposition 11.3"
     relationship: "background"
     note: >-
       Characterizes equal principal specializations by difference multisets.
-      Example 2.16 gives two colours of sl_6 with the same quantum dimension.
+      Example 2.16 gives two colours of sl_6 with the same quantum dimension, and
+      Theorem 1.10 with Proposition 11.3 gives infinitely many such pairs for
+      every sl_N with N >= 6 that are neither equal nor dual. These pairs agree
+      through degree two, so the case d <= 2 of Theorem 2 follows from this paper
+      and is not new here.
   - title: "BPS states, conserved charges and centres of symmetric group algebras"
     authors:
       - "Garreth Kemp"
@@ -131,9 +136,12 @@ sources:
       - "Sanjaye Ramgoolam"
     id: "arXiv:2303.12154"
     type: "paper"
-    location: "Section 2.1.1"
+    location: "Sections 2.1.1 and 2.1.2"
     relationship: "background"
-    note: "Heuristic count of the number of Casimirs needed as the number of boxes grows."
+    note: >-
+      Heuristic count of the central elements of the symmetric group algebra
+      needed to distinguish Young diagrams as the number of boxes grows, and the
+      translation of this count to Casimirs of U(N).
   - title: "Differential operators on a semisimple Lie algebra"
     authors:
       - "Harish-Chandra"
@@ -151,6 +159,14 @@ sources:
     type: "paper"
     relationship: "background"
     note: "The same integral and its expansion in Schur polynomials."
+  - title: "The structure of homometric sets"
+    authors:
+      - "Joseph Rosenblatt"
+      - "Paul D. Seymour"
+    id: "doi:10.1137/0603035"
+    type: "paper"
+    relationship: "background"
+    note: "Structure theory behind the reflected sums."
   - title: "Homometry and direct-sum decompositions of lattice-convex sets"
     authors:
       - "Gennadiy Averkov"
@@ -168,9 +184,17 @@ sources:
     relationship: "background"
     note: >-
       Lists the solutions of Escott and Letac whose centred forms give the sets
-      for d = 6 and d = 8. The bound on N uses the usual pigeonhole argument for
-      this problem, which is proved in HopfCasimir/Rank.lean and not taken from
-      the survey.
+      for d = 6 and d = 8.
+  - title: "Equal sums of like powers"
+    authors:
+      - "E. M. Wright"
+    id: "doi:10.4153/CMB-1965-015-7"
+    type: "paper"
+    location: "Bound (5)"
+    relationship: "background"
+    note: >-
+      The counting argument for the Prouhet-Tarry-Escott problem. The bound on N
+      uses the same argument for odd degrees, proved in HopfCasimir/Rank.lean.
 
 related_formalizations:
   - id: "doi:10.5281/zenodo.25527130"
@@ -184,9 +208,10 @@ related_formalizations:
       1.0.0 also contains an explicit Prouhet-Thue-Morse family that is not
       repeated here.
   - id: "https://github.com/lefttosolve2/open-math-agents/pull/327414"
-    relationship: "independent"
+    relationship: "other"
     note: >-
-      An earlier Lean proof by the same author. It shows that two increasing
+      An earlier Lean proof by the same author, and the source of the ten-entry
+      example in the paper. It shows that two increasing
       ten-entry integer tuples with equal power sums in degrees one to four and
       equal gaps have different determinants det(q^(x_i x_j)) at q = 12. For
       sl_2 and real v >= 2 it shows that no polynomial in m, v^m and v^(-m) gives
@@ -196,7 +221,7 @@ related_formalizations:
 status:
   scope: >-
     Formalized: Theorems 1 and 2 of the paper, the bound N >= k for two
-    colours with equal power sums below degree k, the pair in sl_9 and the
+    different colours with equal power sums below degree k, the pair in sl_9 and the
     statement that for every d there is an N for which no function of the power
     sums through degree d and the quantum dimension gives the invariant. Colours are
     tuples of shifted highest weights, and the quantum dimension and the
@@ -238,7 +263,7 @@ automation:
     Mohan Kolli took up the question, directed the work and is responsible for
     the submission. AI systems wrote all proofs and the text. The paper names
     the version of Claude. The version of the model behind Codex was not
-    recorded.
+    recorded for this development.
 
 fidelity:
   divergences: >-
@@ -248,9 +273,11 @@ fidelity:
     are cited and not formalized. The paper says that the invariants first differ
     in the coefficient of t^k. Lean says that their difference divided by t^k
     tends to a positive real number as t tends to 0 through nonzero complex
-    numbers, which is the same for functions analytic at 0. The paper gives this
-    number in closed form and Lean does not. no_formula_through_degree states a
-    conclusion that the paper draws in words.
+    numbers, which is the same for functions analytic at 0. Formula (3) of the paper
+    gives the corresponding constant for the normalized determinants in closed
+    form, and the constant for the Hopf value is that number times the square of
+    the common dimension. Lean proves only that a positive constant exists.
+    no_formula_through_degree states a conclusion that the paper draws in words.
 
 review:
   status: "agent-reviewed"
